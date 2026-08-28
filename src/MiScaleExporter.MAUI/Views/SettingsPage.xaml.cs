@@ -16,49 +16,28 @@ namespace MiScaleExporter.MAUI.Views
         public SettingPage()
         {
             InitializeComponent();
-            using (var scope = App.Container.BeginLifetimeScope())
-            {
-                this.BindingContext = vm = scope.Resolve<ISettingsViewModel>();
-            }
+            this.BindingContext = vm = App.Container.Resolve<ISettingsViewModel>();
         }
 
-        private void SexRadioSetToMale(object sender, CheckedChangedEventArgs e)
+        private void SexRadioSetToMale(object sender, EventArgs e)
         {
-            if (e.Value)
-            {
-                vm.SexRadioSetToMale();
-            }
+            vm.SexRadioSetToMale();
         }
-        private void SexRadioSetToFemale(object sender, CheckedChangedEventArgs e)
+        private void SexRadioSetToFemale(object sender, EventArgs e)
         {
-            if (e.Value)
-            {
-                vm.SexRadioSetToFemale();
-            }
+            vm.SexRadioSetToFemale();
         }
-        private void ScaleTypeSetToBodyCompositionScale(object sender, CheckedChangedEventArgs e)
+        private void ScaleTypeSetToBodyCompositionScale(object sender, EventArgs e)
         {
-            if (e.Value)
-            {
-                vm.ScaleTypeSetToBodyCompositionScale();
-            }
-
+            vm.ScaleTypeSetToBodyCompositionScale();
         }
-        private void ScaleTypeSetToMiscale(object sender, CheckedChangedEventArgs e)
+        private void ScaleTypeSetToMiscale(object sender, EventArgs e)
         {
-            if (e.Value)
-            {
-                vm.ScaleTypeSetToMiscale();
-            }
-
+            vm.ScaleTypeSetToMiscale();
         }
-        private void ScaleTypeSetToS400(object sender, CheckedChangedEventArgs e)
+        private void ScaleTypeSetToS400(object sender, EventArgs e)
         {
-            if (e.Value)
-            {
-                vm.ScaleTypeSetToS400();
-            }
-
+            vm.ScaleTypeSetToS400();
         }
 
         protected override async void OnAppearing()
